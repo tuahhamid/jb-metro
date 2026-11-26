@@ -26,10 +26,10 @@ says otherwise.
 | 4. Bukit Chagar stress test | Paused 2026-11-14, see `docs/handoffs/2026-11-14-scope-change.md` |
 | 5. Validation before visualization | Paused 2026-11-14, see `docs/handoffs/2026-11-14-scope-change.md`. Thresholds stay registered in `docs/validation-plan.md`. |
 | 6. Prototype | Not started |
-| Explorer (JB first) | **Built, awaiting owner review; not published.** See `docs/handoffs/explorer-jb.md` |
+| Explorer (JB first) | **Built and merged to `main` 2026-11-15 (PR #1); awaiting owner review; not published.** See `docs/handoffs/explorer-jb.md` |
 
 **Stage 1 pipeline proof:** all pre-registered smoke tests (S0–S7) passed on real
-JB data in GitHub Actions (run 41818831614). See `results/stage1/smoke_report.json`.
+JB data in GitHub Actions (run 41818831614). The latest re-run, 43665736615 on 2026-11-15, also passed. See `results/stage1/smoke_report.json`.
 
 **Stage 2 (all geometry `concept`):**
 - 3 Tebrau and 4 Iskandar Puteri options are carried; 2 Tebrau options are rejected with metrics. Run 41886438950.

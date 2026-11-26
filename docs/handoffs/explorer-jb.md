@@ -1,7 +1,7 @@
 # Handoff: JB Metro Explorer (first release, not yet published)
 
 **Date:** 2026-11-15
-**Branch:** `claude/explorer-design` (not merged, not pushed)
+**Branch:** `claude/explorer-design`, merged to `main` on 2026-11-15 (PR #1, merge commit `88f06f3`). The owner review below is still open, and the site is not published.
 **Design:** `docs/superpowers/specs/2026-11-14-jb-metro-explorer-design.md`
 **Plan:** `docs/superpowers/plans/2026-11-14-jb-metro-explorer.md`
 **Scope change:** `docs/handoffs/2026-11-14-scope-change.md`
@@ -70,8 +70,7 @@
 ## How to publish once approved
 
 1. Make sure the repo's Pages setting is "Source: GitHub Actions" (it already is, per `docs/security-review.md`).
-2. Merge the branch to `main` (or run from the branch).
-3. Go to Actions → **explorer-pages** → **Run workflow**.
+2. Go to Actions → **explorer-pages** → **Run workflow** on `main`. The explorer is already merged.
 
 The workflow runs the JS tests, then deploys `site/`.
 
