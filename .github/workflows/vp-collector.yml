@@ -10,8 +10,8 @@
 # Output goes to the separate branch `vp-data` (one Parquet + JSON per window),
 # keeping main's history small.
 #
-# SCHEDULE TURNED OFF 2026-11-14: Stages 3-5 are paused (scope change, see
-# docs/handoffs/2026-11-14-scope-change.md), and this collector only fed the
+# SCHEDULE TURNED OFF 2026-11-14: Stages 3-5 are paused (scope change of
+# 2026-11-14; the note is kept privately by the owner), and this collector only fed the
 # paused validation work. Manual dispatch still works.
 name: vp-collector
 

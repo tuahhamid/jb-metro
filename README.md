@@ -20,13 +20,13 @@ says otherwise.
 
 | Stage | State |
 |---|---|
-| 1. Repo and evidence audit | **Approved 2026-11-04.** See `docs/handoffs/stage-1.md`. |
-| 2. Alignment hypotheses | **Complete; merged to `main` 2026-11-14.** See `docs/handoffs/stage-2.md` (decisions) and `docs/alignments/options.md`. |
-| 3. Operations and access model | Paused 2026-11-14, see `docs/handoffs/2026-11-14-scope-change.md`. Scope stays in `docs/handoffs/stage-2.md`. |
-| 4. Bukit Chagar stress test | Paused 2026-11-14, see `docs/handoffs/2026-11-14-scope-change.md` |
-| 5. Validation before visualization | Paused 2026-11-14, see `docs/handoffs/2026-11-14-scope-change.md`. Thresholds stay registered in `docs/validation-plan.md`. |
+| 1. Repo and evidence audit | **Approved 2026-11-04.** Handoff in the owner's private handoff notes (kept outside this public repo). |
+| 2. Alignment hypotheses | **Complete; merged to `main` 2026-11-14.** See `docs/alignments/options.md` (§8 records the options chosen for Stage 3). Decisions are in the owner's private handoff notes (kept outside this public repo). |
+| 3. Operations and access model | Paused 2026-11-14 (scope change to the explorer; recorded in the owner's private handoff notes (kept outside this public repo)). |
+| 4. Bukit Chagar stress test | Paused 2026-11-14 (scope change) |
+| 5. Validation before visualization | Paused 2026-11-14 (scope change). Thresholds stay registered in `docs/validation-plan.md`. |
 | 6. Prototype | Not started |
-| Explorer (JB first) | **Built and merged to `main` 2026-11-15 (PR #1); awaiting owner review; not published.** See `docs/handoffs/explorer-jb.md` |
+| Explorer (JB first) | **Built and merged to `main` 2026-11-15 (PR #1); awaiting owner review; not published.** Design: `docs/superpowers/specs/2026-11-14-jb-metro-explorer-design.md` |
 
 **Stage 1 pipeline proof:** all pre-registered smoke tests (S0–S7) passed on real
 JB data in GitHub Actions (run 41818831614). The latest re-run, 43665736615 on 2026-11-15, also passed. See `results/stage1/smoke_report.json`.
@@ -62,7 +62,6 @@ docs/
   site-checks.md              field checks (none feasible) and their web-only substitutes
   sources/source-register.csv every source: URL, access date, publisher, confidence, license, limits
   assumptions/assumptions-log.csv  every assumption with kind + status + low/base/high
-  handoffs/stage-N.md         end-of-stage handoff notes for the next session
   design/                     Buruh Hybrid design system reference + token snapshot
   security-review.md          pre-publication secret scan, findings, settings to enable
 pipeline/
@@ -89,7 +88,7 @@ docs/alignments/              Stage 2 method (README.md) and results (options.md
 
 ### On GitHub Actions (default, web-only)
 
-1. Actions tab → **stage1-pipeline** → **Run workflow**, or push a change under `pipeline/`. If no run appears, dispatch it manually; see `docs/handoffs/stage-1.md`.
+1. Actions tab → **stage1-pipeline** → **Run workflow**, or push a change under `pipeline/`. If no run appears, dispatch it manually: POST a `workflow_dispatch` to `/repos/tuahhamid/jb-metro/actions/workflows/stage1-pipeline.yml/dispatches` with `{"ref":"main"}`.
 2. The workflow:
    1. Probes every source URL.
    2. Fetches data.gov.my GTFS and one vehicle-position snapshot.
@@ -165,7 +164,7 @@ r5py needs Java 21. In Colab, run `!apt-get install -y openjdk-21-jdk-headless o
 An interactive, story-led explorer (intro, guided tour, 3D places) for the two concept
 JB E-ART lines, in the style of the Sydney Metro West site. The E-ART lines are concepts,
 not official. Design: `docs/superpowers/specs/2026-11-14-jb-metro-explorer-design.md`.
-Handoff and owner review list: `docs/handoffs/explorer-jb.md`.
+The handoff and owner review list are in the owner's private handoff notes (kept outside this public repo).
 
 - **Run locally:** `python -m http.server -d site 8000`, then open http://localhost:8000/. The internal debug view is `?debug=1`.
 - **Rebuild the data:** `pip install -r pipeline/requirements-explorer.txt`, then

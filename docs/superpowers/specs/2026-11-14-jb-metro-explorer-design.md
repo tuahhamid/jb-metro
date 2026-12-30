@@ -22,12 +22,12 @@ The brief (`docs/project-brief.md`) set up an evidence-first study with 3D only 
 
 | Brief said | Now |
 |---|---|
-| Stages 3–5 (access model, Bukit Chagar stress test, validation) before any prototype | **Paused** (owner picked "pause", not "drop"). The Stage 3 scope stays in `docs/handoffs/stage-2.md` for a possible return. |
+| Stages 3–5 (access model, Bukit Chagar stress test, validation) before any prototype | **Paused** (owner picked "pause", not "drop"). The Stage 3 scope stays in the Stage 2 handoff (kept privately by the owner) for a possible return. |
 | 3D only for Bukit Chagar, only where it explains a finding | 3D across the whole line, as the main experience |
 | No other corridors | Three Malaysian lines: **JB E-ART** first, then **Mutiara Line** (Penang LRT, https://laluanmutiara.mymrt.com.my/) and **MRT3 Circle Line** (Klang Valley, https://www.mymrt.com.my/ms/awam/mrt3-laluan-lingkaran/) |
 | Engineering certainty drives the work | The story drives it. Certainty is shown by a small status badge only. |
 
-The brief text is not edited. This change is recorded in `docs/handoffs/2026-11-14-scope-change.md`.
+The brief text is not edited. This change is recorded in the owner's scope-change note (2026-11-14), kept privately outside this public repo.
 
 ## 2. Goals, non-goals, anti-goals
 
@@ -178,7 +178,7 @@ Names are reviewed by hand, and the owner sees the final list. *(Claude's call)*
 ### 5.8 Housekeeping from the scope change
 - **Bus-position collector:** turn off the `vp-collector` schedule (keep `workflow_dispatch`). It only fed the paused validation work. Stage 2 handoff decision 5 is closed by this.
 - **README:** update the status table to show the pause and the explorer.
-- **Security:** re-run the scan in `docs/security-review.md` before the handoff (CLAUDE.md).
+- **Security:** re-run the scan in `docs/security-review.md` before the handoff.
 
 ### 5.9 Release and owner review (owner decision, 2026-11-14)
 - Build the JB explorer with the proposed values: the line colors in §5.2, the station names from §5.5, and facts with sources.
