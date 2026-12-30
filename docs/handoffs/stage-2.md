@@ -131,7 +131,8 @@ stations; `options.md` shows preliminary catchment ratios, which are *not* a V2 
     starts the scheduled runs 4–8 hours late, so all 8 scheduled windows so far ran at about
     10:15–12:30 MYT or 01:10–01:40 MYT, not 07:00–08:00 and 17:30–18:30. The night windows
     caught only 1–7 buses. **No peak-window data exists yet, so V3a's "≥3 weeks by about
-    2026-11-26" will not be met as planned.** See owner decision 5.
+    2026-11-26" will not be met as planned.** See owner decision 5: the collector was
+    paused on 2026-12-30.
 
 ## Owner decisions (2026-11-14)
 
@@ -144,7 +145,7 @@ took the recommendations below.
 | 2 | Options for Stage 3 | **Scenario B: T1 base; T2 and T3 variants.** **Scenario C: IP2 base; IP4 and IP1 sensitivities. IP3 dropped.** | The Stage 3 GTFS is built for T1, T2, T3, IP2, IP4, and IP1. Headline B and C results use T1 and IP2. Variants are reported as ranges. IP3 stays in the Stage 2 record only. |
 | 3 | Bukit Chagar walking network | **Two cases.** Raw OSM is the **high (pessimistic)** case. The **base** case adds a small documented patch of `concept` footway links between the RTS station, the E-ART station point, JB Sentral (KTM and bus terminal), and the Bukit Chagar bus stop. | The patch lives in the repo only (A-037), with each link's length and reason listed. Results at Bukit Chagar are reported for both cases. V4 stays NOT RUN, and V4-alt's FAIL stands. |
 | 4 | Edit OpenStreetMap | **No.** OSM is never edited by this project. | Gaps are handled only by the repo-local patch in decision 3 |
-| 5 | Vehicle-position collector (new, found 2026-11-14) | **Open: owner to decide.** Recommendation: run it hourly, have each run exit in seconds unless it is inside a peak window (Malaysia time), and widen to Mon–Fri. Actions minutes are free now that the repo is public. | Until fixed, V3a data accumulates only for off-peak windows |
+| 5 | Vehicle-position collector (new, found 2026-11-14) | **Collector paused on 2026-12-30 (owner decision).** It missed peak hours, and the portfolio plan doesn't need live buses. Restart it, hourly, later only if a chapter needs bus travel times. The hourly fix proposed on 2026-11-14 was not applied. | The `vp-collector` workflow has no `schedule:` trigger, so it never runs on its own. It was removed on 2026-11-15 in `c597088`, under the scope change in `docs/handoffs/2026-11-14-scope-change.md`; the last scheduled run was 2026-11-12. Manual dispatch is kept. Branch `vp-data` and its data are left untouched. V3a has no peak data. |
 
 ### Questions that were put to the owner (answered above)
 
@@ -208,7 +209,14 @@ took the recommendations below.
      `{"ref":"main"}`.
 3. Read `results/stage2/run_metadata.json` for the run and commit behind the committed
    outputs: run 41886438950 at `b1295bb`, committed in `c908890`.
-4. The vehicle-position collector writes to branch `vp-data`. Its windows are currently
-   off-peak (risk 12, decision 5). Check `window_start_utc` in the summary JSONs before
-   relying on it.
+4. The vehicle-position collector is paused (decision 5). Its data on branch `vp-data` is
+   off-peak only (risk 12). Check `window_start_utc` in the summary JSONs before relying on
+   it.
+   - **One window by hand:** Actions → **vp-collector** → **Run workflow**, and set
+     `minutes`.
+   - **To restart on a schedule:** add a `schedule:` block back under `on:` in
+     `.github/workflows/vp-collector.yml`. The original block is in commit `07b76ec`. For
+     an hourly restart, use `- cron: "7 * * * 1-5"`, and have the job exit at once unless
+     the Malaysia time is inside a peak window.
+   - Record the restart as an owner decision.
 5. Re-run the security scan (`docs/security-review.md`) before each handoff.
