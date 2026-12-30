@@ -8,3 +8,6 @@ venv/
 data/raw/dem/
 data/raw/flood/
 .superpowers/
+# Kept privately by the owner outside this public repo (2026-12-30)
+CLAUDE.md
+docs/handoffs/

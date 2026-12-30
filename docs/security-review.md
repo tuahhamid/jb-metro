@@ -67,7 +67,7 @@ All free for public repos. GitHub → repo **Settings**:
 |---|---|
 | detect-secrets 1.5.0 | Only "Hex High Entropy String" hits. All are SHA-256 file hashes in `data/manifests/*.json` or commit SHAs in `run_metadata.json` (false positives, as in finding 2). |
 | Token and key regexes | No matches |
-| Email addresses | Only `88237170+tuahhamid@users.noreply.github.com` (owner no-reply, per CLAUDE.md) and `noreply@anthropic.com` (Co-Authored-By trailer). No personal email. |
+| Email addresses | Only `88237170+tuahhamid@users.noreply.github.com` (owner no-reply, per the owner's commit-author rule) and `noreply@anthropic.com` (Co-Authored-By trailer). No personal email. |
 | Private IPs, local paths, `.env` files | None |
 | Commit identities | Owner no-reply (8 commits); `github-actions[bot]` (4 commits), through `3806c66` |
 | New workflow `stage2-alignments.yml` | Actions pinned to the same commit SHAs as Stage 1. The `refresh_osm` input is passed via `env:`. Uses only `GITHUB_TOKEN` with `contents: write`, and no secrets. Push trigger covers `main` and `claude/**`; only users with write access can push. |

@@ -207,7 +207,7 @@ state.
 
 ## 8. Selection for Stage 3 (2026-11-14)
 
-The owner delegated the choice (see `docs/handoffs/stage-2.md`, decision 2).
+The owner delegated the choice (Stage 2 handoff decision 2, in the owner's private handoff notes (kept outside this public repo)).
 
 | Scenario | Base | Variants and sensitivities | Dropped |
 |---|---|---|---|

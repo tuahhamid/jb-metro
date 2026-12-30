@@ -2,7 +2,8 @@
 
 Saved 2026-11-04 from the project owner's opening prompt. This is the governing
 brief for every stage. Do not edit the brief text below; record changes to scope as
-decisions in `docs/handoffs/` instead.
+decisions in handoff notes instead. Since 2026-12-30 those notes are kept privately by
+the owner, outside this public repo.
 
 ---
 
